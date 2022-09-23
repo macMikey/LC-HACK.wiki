@@ -7,15 +7,15 @@
 
 Contains no binary stacks, several script-only-stacks and a folder, which contains all the default property editors
 
-filename | description
--- | --
-/behaviors/revinspectorbehavior.livecodescript |
-/behaviors/revinspectoreditorbehavior.livecodescript |
-/behaviors/revinspectorgroupbehavior.livecodescript |
-/behaviors/revinspectorpopupstackbehavior.livecodescript |
-editors | folder containing the default editors
-revinspector.livecodescript | 
-revinspectortemplate.livecodescript | 
+sub-folder | filename | description
+-- | -- | --
+behaviors | revinspectorbehavior.livecodescript |
+behaviors | revinspectoreditorbehavior.livecodescript |
+behaviors | revinspectorgroupbehavior.livecodescript |
+behaviors | revinspectorpopupstackbehavior.livecodescript |
+editors | | folder containing the default editors
+ | revinspector.livecodescript | 
+ | revinspectortemplate.livecodescript | 
 revstandalonesettingsnew.livecodescript | contains the handlers for managing the standalone settings for a project
 
 # Description
