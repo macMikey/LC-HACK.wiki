@@ -1,5 +1,7 @@
 # Contents
-(TOC in this document)
+* [Path](https://github.com/macMikey/LC-HACK/wiki/Property-Inspector/#path)
+* [Description](https://github.com/macMikey/LC-HACK/wiki/Property-Inspector/#description)
+
 
 
 # Path
