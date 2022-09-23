@@ -13,10 +13,10 @@ behaviors | revinspectorbehavior.livecodescript |
 behaviors | revinspectoreditorbehavior.livecodescript |
 behaviors | revinspectorgroupbehavior.livecodescript |
 behaviors | revinspectorpopupstackbehavior.livecodescript |
-editors | | folder containing the default editors
- | revinspector.livecodescript | 
- | revinspectortemplate.livecodescript | 
-revstandalonesettingsnew.livecodescript | contains the handlers for managing the standalone settings for a project
+editors | (various) | [default editor stacks and their behaviors](https://github.com/macMikey/LCB-missing-manual/wiki/Property-Editors#built-in-property-editors)
+. | revinspector.livecodescript | 
+. | revinspectortemplate.livecodescript | 
+. | revstandalonesettingsnew.livecodescript | contains the handlers for managing the standalone settings for a project
 
 # Description
 The Property Inspector does not exist as a binary stack. It consists of several script-only-stacks which build the UI in a revPalette.
