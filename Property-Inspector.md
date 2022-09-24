@@ -54,3 +54,40 @@ There are two handlers that `set the inspectorData`: **openStack** and **setProp
 revIDEPropertiesInfo is located in *revIDELibrary.8.livecodescript*
 
 ## revIDELibrary.8.livecodescript
+Located in */Tools/Toolset/libraries/*
+```
+function revIDEPropertiesInfo pObjectList
+   return revIDEPropertiesInfoOfSection(pObjectList)
+end revIDEPropertiesInfo
+```
+
+```
+function revIDEPropertiesInfoOfSection pObjectList, pSection
+...
+   put __revIDEPropertiesInfoOfSection(pObjectList, pSection) into tSharedPropertiesA
+...
+```
+
+
+```
+function __revIDEPropertiesInfoOfSection pObjectList, pSection
+...   
+   # Work out the type of the selected objects
+   local tObjectTypeList
+   put ideObjectTypesFromObjectList(pObjectList) into tObjectTypeList
+
+   # Return this list of all the properties to read for the given type list
+   local tProperties
+   put __objectPropertiesShared(tObjectTypeList, true, pSection) into tProperties
+   
+   # Include multiple object properties if required
+   if the number of lines in pObjectList > 1 then
+      if pSection is empty then
+         union tProperties with sClassicObjectPropertiesInfo["com.livecode.interface.MultipleObjects"] recursively
+      else
+         union tProperties with sClassicObjectPropertiesInfo["com.livecode.interface.MultipleObjects"][pSection] recursively
+      end if
+   end if
+   return tProperties
+end __revIDEPropertiesInfoOfSection
+```
