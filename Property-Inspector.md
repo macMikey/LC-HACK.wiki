@@ -23,5 +23,19 @@ editors/ | (various) | [default editor stacks and their behaviors](https://githu
 # Description
 The Property Inspector does not exist as a binary stack. It consists of several script-only-stacks which build the UI in a revPalette.
 
-
-# API?
+## Stack Organization
+```bash
+└── revPropertyInspector [number]               (revPaletteBehavior)         (revInspectorBehavior)     (stack script)
+    └── card id 1002                            ()
+        ├── (group) background                  ()
+        │   ├── (widget) header_background      ()
+        ├── (group) template                    (revInspectorGroupBehavior)
+        │   ├── (field) rowLabel                ()
+        └── (group) inspector                   ()
+            ├── (group)  [propertyName]         (revInspectorGroupBehavior)                              ()
+            │   ├── (field) rowLabel            ()
+            │   └── (group)  [propertyName]     (revInspectorEditorBehavior) ([editor stack behavior])   ()
+            │       └── Field                   ()
+            └── etc.
+```
+# API
