@@ -1,7 +1,7 @@
 # Contents
 * [Path](https://github.com/macMikey/LC-HACK/wiki/Property-Inspector/#path)
 * [Description](https://github.com/macMikey/LC-HACK/wiki/Property-Inspector/#description)
-* [How does the PI pull properties](https://github.com/macMikey/LC-HACK/wiki/Property-Inspector/#how-does-the-pi-pull-properties)
+* [How does the PI pull properties](https://github.com/macMikey/LC-HACK/wiki/Property-Inspector/#how-does-the-pi-retrieve-object-properties)
 
 
 
@@ -39,7 +39,7 @@ The Property Inspector does not exist as a binary stack. It consists of several 
             │       └── Field                   ()
             └── etc.
 ```
-# How does the PI pull properties
+# How does the PI retrieve object properties
 * I'm trying to find how the PI pulls the properties for an object so I can build a tool to manage updating of widgets to the latest versions and preserve their settings in the process. We can use `export widget` and `import widget` but that does not pull the default object properties (like *name* and *rect*, and `properties` does not work with widgets)
 * Bernd's findTextInIDE only has one stack that sets *inspectorData*: **revInspectorTemplate**.
 
