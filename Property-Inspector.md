@@ -1,6 +1,7 @@
 # Contents
 * [Path](https://github.com/macMikey/LC-HACK/wiki/Property-Inspector/#path)
 * [Description](https://github.com/macMikey/LC-HACK/wiki/Property-Inspector/#description)
+* [How does the PI pull properties](https://github.com/macMikey/LC-HACK/wiki/Property-Inspector/#how-does-the-pi-pull-properties)
 
 
 
@@ -38,4 +39,11 @@ The Property Inspector does not exist as a binary stack. It consists of several 
             │       └── Field                   ()
             └── etc.
 ```
-# API
+# How does the PI pull properties
+I'm trying to find how the PI pulls the properties for an object so I can build a tool to manage updating of widgets to the latest versions and preserve their settings in the process.
+## revInspectorTemplate
+### openStack
+`set the inspectorData of me to revIDEPropertiesInfo(sSelectedObjects)`
+
+### setProp cSelectedObjects pSelectedObjects
+`set the inspectorData of me to revIDEPropertiesInfo(pSelectedObjects)`
