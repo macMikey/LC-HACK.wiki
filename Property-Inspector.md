@@ -91,3 +91,9 @@ function __revIDEPropertiesInfoOfSection pObjectList, pSection
    return tProperties
 end __revIDEPropertiesInfoOfSection
 ```
+
+## Using this knowledge
+`get revIDEPropertiesInfo (the long id of <someObject>)`
+
+## What we got from it
+A numerically-indexed array:
