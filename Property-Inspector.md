@@ -44,6 +44,7 @@ The Property Inspector does not exist as a binary stack. It consists of several 
 * Bernd's findTextInIDE only has one stack that sets *inspectorData*: **revInspectorTemplate**.
 
 ## revInspectorTemplate
+There are two handlers that `set the inspectorData`: **openStack** and **setProp cSelectedObjects pSelectedObjects**
 ### openStack
 `set the inspectorData of me to revIDEPropertiesInfo(sSelectedObjects)`
 
