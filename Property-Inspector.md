@@ -96,4 +96,5 @@ end __revIDEPropertiesInfoOfSection
 `get revIDEPropertiesInfo (the long id of <someObject>)`
 
 ## What we got from it
-A numerically-indexed array:
+* A numerically-indexed array of grouplists (panels/tabs in the PI) 
+* Each item consists of the properties that go in that panel in the PI. In the case of a polyList, those are (Basic, Contents, Columns, Custom, Colors, Position, Text, Advanced, Geometry Manager)
