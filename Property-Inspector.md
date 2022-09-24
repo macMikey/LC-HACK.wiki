@@ -43,10 +43,14 @@ The Property Inspector does not exist as a binary stack. It consists of several 
 * I'm trying to find how the PI pulls the properties for an object so I can build a tool to manage updating of widgets to the latest versions and preserve their settings in the process. We can use `export widget` and `import widget` but that does not pull the default object properties (like *name* and *rect*, and `properties` does not work with widgets)
 * Bernd's findTextInIDE only has one stack that sets *inspectorData*: **revInspectorTemplate**.
 
-## revInspectorTemplate
+## revInspectorTemplate.livecodescript
 There are two handlers that `set the inspectorData`: **openStack** and **setProp cSelectedObjects pSelectedObjects**
 ### openStack
 `set the inspectorData of me to revIDEPropertiesInfo(sSelectedObjects)`
 
 ### setProp cSelectedObjects pSelectedObjects
 `set the inspectorData of me to revIDEPropertiesInfo(pSelectedObjects)`
+
+revIDEPropertiesInfo is located in *revIDELibrary.8.livecodescript*
+
+## revIDELibrary.8.livecodescript
