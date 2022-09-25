@@ -32,7 +32,7 @@ The Property Inspector does not exist as a binary stack. It consists of several 
 
 ## Stack Organization
 
-```bash
+```
 └── revPropertyInspector [number]               (revPaletteBehavior)         (revInspectorBehavior)     (stack script)
     └── card id 1002                            ()
         ├── (group) background                  ()
@@ -78,7 +78,7 @@ A list of long ids of objects
 
   
 
-  ```bash
+  ```
   ├── <number>
   │   ├── grouplist
   │   │   ├── <number>
