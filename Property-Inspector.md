@@ -156,7 +156,7 @@ A list of long ids of objects
 * Because it is possible for multiple items to have the same label, there might be more than one property listed for each property label
 * In the array representation below, key-value pairs are separated with a colon `key : value`
 
-```bash
+```
 ├── <property label>
 │   ├── <property name with the label>
 │   │   ├── delimiter    : <the delimiter used, if the property is a list of values>
