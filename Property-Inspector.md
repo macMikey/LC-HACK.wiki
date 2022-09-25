@@ -1,7 +1,8 @@
 # Contents
 * [Path](https://github.com/macMikey/LC-HACK/wiki/Property-Inspector/#path)
 * [Description](https://github.com/macMikey/LC-HACK/wiki/Property-Inspector/#description)
-* [How does the PI pull properties](https://github.com/macMikey/LC-HACK/wiki/Property-Inspector/#how-does-the-pi-retrieve-object-properties)
+* [Metadata: How the Property Inspector's Behavior Is Controlled](https://github.com/macMikey/LC-HACK/wiki/Property-Inspector/#object-property-metadata)
+* [Retrieving Object Properties](https://github.com/macMikey/LC-HACK/wiki/Property-Inspector/#object-property-values)
 
 
 
@@ -21,17 +22,23 @@ editors/ | (various) | [default editor stacks and their behaviors](https://githu
 || revinspectortemplate.livecodescript | 
 || revstandalonesettingsnew.livecodescript | contains the handlers for managing the standalone settings for a project
 
+
+
 # Description
+
 The Property Inspector does not exist as a binary stack. It consists of several script-only-stacks which build the UI in a revPalette.
 
+
+
 ## Stack Organization
+
 ```bash
 └── revPropertyInspector [number]               (revPaletteBehavior)         (revInspectorBehavior)     (stack script)
     └── card id 1002                            ()
         ├── (group) background                  ()
-        │   ├── (widget) header_background      ()
+        │   └── (widget) header_background      ()
         ├── (group) template                    (revInspectorGroupBehavior)
-        │   ├── (field) rowLabel                ()
+        │   └── (field) rowLabel                ()
         └── (group) inspector                   ()
             ├── (group)  [propertyName]         (revInspectorGroupBehavior)                              ()
             │   ├── (field) rowLabel            ()
@@ -39,62 +46,148 @@ The Property Inspector does not exist as a binary stack. It consists of several 
             │       └── Field                   ()
             └── etc.
 ```
-# How does the PI retrieve object properties
-* I'm trying to find how the PI pulls the properties for an object so I can build a tool to manage updating of widgets to the latest versions and preserve their settings in the process. We can use `export widget` and `import widget` but that does not pull the default object properties (like *name* and *rect*, and `properties` does not work with widgets)
-* Bernd's findTextInIDE only has one stack that sets *inspectorData*: **revInspectorTemplate**.
-
-## revInspectorTemplate.livecodescript
-There are two handlers that `set the inspectorData`: **openStack** and **setProp cSelectedObjects pSelectedObjects**
-### openStack
-`set the inspectorData of me to revIDEPropertiesInfo(sSelectedObjects)`
-
-### setProp cSelectedObjects pSelectedObjects
-`set the inspectorData of me to revIDEPropertiesInfo(pSelectedObjects)`
-
-revIDEPropertiesInfo is located in *revIDELibrary.8.livecodescript*
-
-## revIDELibrary.8.livecodescript
-Located in */Tools/Toolset/libraries/*
-```
-function revIDEPropertiesInfo pObjectList
-   return revIDEPropertiesInfoOfSection(pObjectList)
-end revIDEPropertiesInfo
-```
-
-```
-function revIDEPropertiesInfoOfSection pObjectList, pSection
-...
-   put __revIDEPropertiesInfoOfSection(pObjectList, pSection) into tSharedPropertiesA
-...
-```
 
 
-```
-function __revIDEPropertiesInfoOfSection pObjectList, pSection
-...   
-   # Work out the type of the selected objects
-   local tObjectTypeList
-   put ideObjectTypesFromObjectList(pObjectList) into tObjectTypeList
 
-   # Return this list of all the properties to read for the given type list
-   local tProperties
-   put __objectPropertiesShared(tObjectTypeList, true, pSection) into tProperties
-   
-   # Include multiple object properties if required
-   if the number of lines in pObjectList > 1 then
-      if pSection is empty then
-         union tProperties with sClassicObjectPropertiesInfo["com.livecode.interface.MultipleObjects"] recursively
-      else
-         union tProperties with sClassicObjectPropertiesInfo["com.livecode.interface.MultipleObjects"][pSection] recursively
-      end if
-   end if
-   return tProperties
-end __revIDEPropertiesInfoOfSection
-```
+# Object Property Metadata (revIDEPropertiesInfo)
 
-## Using this knowledge
-`get revIDEPropertiesInfo (the long id of <someObject>)`
+The information that the Property Inspector uses to build and operate the Project Inspector for an object (or several objects, if the user has selected several) is obtained by calling `revIDEPropertiesInfo()`
 
-## What we got from it
+
+
+
+## Syntax:
+
+`revIDEPropertiesInfo( <longIDsOfObjects> ) -> array`
+
+
+
+## In:
+
+A list of long ids of objects
+
+
+
+## Out:
+
 * A numerically-indexed array of grouplists (panels/tabs in the PI) 
+
 * Each item consists of the properties that go in that panel in the PI. In the case of a polyList, those are (Basic, Contents, Columns, Custom, Colors, Position, Text, Advanced, Geometry Manager)
+
+* In the array representation below, key-value pairs are separated with a colon `key : value`
+
+  
+
+  ```bash
+  ├── <number>
+  │   ├── grouplist
+  │   │   ├── <number>
+  │   │   │   ├── label : <property label
+  │   │   │   ├── proplist
+  │   │   │   │   ├── <number>
+  │   │   │   │   │   ├── default       : <object type>
+  │   │   │   │   │   ├── editor        : <the editor for the property type>
+  │   │   │   │   │   ├── getter        : <getter handler, if specified>
+  │   │   │   │   │   ├── group         : <name of the line-group. If alone, it is the property name.>
+  │   │   │   │   │   ├── group_order   : <numeric position in the group>
+  │   │   │   │   │   ├── label         : <label to be displayed
+  │   │   │   │   │   ├── max           : <max value>
+  │   │   │   │   │   ├── min           : <min value>
+  │   │   │   │   │   ├── name          : <name of the property? there is also a "property_name" key...>
+  │   │   │   │   │   ├── options       : <values to appear in a pop-up for an enum or set property>
+  │   │   │   │   │   ├── order         : <dunno - order in the group? order of all properties on the panel?
+  │   │   │   │   │   ├── property_name : <name of the property? there is also a "name" key...>
+  │   │   │   │   │   ├── read_only     : <boolean - modifiable (see also "user_visible")>
+  │   │   │   │   │   ├── section       : <name of the tab/panel>
+  │   │   │   │   │   ├── setter        : <setter script handler, if specified>
+  │   │   │   │   │   ├── step          : <numeric. display a stepper control and bump value by that amount>
+  │   │   │   │   │   ├── subsection    : <dunno>
+  │   │   │   │   │   └── user_visible  : <boolean - visible in the PI (see also "read_only")>
+  │   │   │   │   └── etc.
+  │   │   │   └── subsection : <dunno>
+  │   │   └── etc.
+  │   └── label : <tab/panel name>
+  └── etc.
+  ```
+  
+  
+  
+  
+
+## Examples:
+
+Examples of these calls are present in *revInspectorTemplate.livecodescript*
+
+```
+set the inspectorData of me to revIDEPropertiesInfo(sSelectedObjects)
+get revIDEPropertiesInfo (the long id of <someObject>)
+```
+
+
+
+## Location
+
+/Tools/Toolset/libraries/revidelibrary.8.livecodescript
+
+
+
+# Object Property Values (revIDEPropertiesOfSection)
+
+The values of all of properties, along with all of the property metadata for all properties in a *section* (tab/panel) of the Property Inspector
+
+
+
+## Syntax:
+
+`get revIDEPropertiesInfo( <longIDsOfObjects> , "Basic" ) -> array`
+
+
+
+## In:
+
+A list of long ids of objects
+
+
+
+## Out:
+
+* A text-indexed array of property labels
+* Each item consists of the properties that go in that panel in the PI. In the case of a polyList, those are (Basic, Contents, Columns, Custom, Colors, Position, Text, Advanced, Geometry Manager)
+* Because it is possible for multiple items to have the same label, there might be more than one property listed for each property label
+* In the array representation below, key-value pairs are separated with a colon `key : value`
+
+```bash
+├── <property label>
+│   ├── <property name with the label>
+│   │   ├── delimiter    : <the delimiter used, if the property is a list of values>
+│   │   ├── editor       : <the editor to be used with the property>
+│   │   ├── effective    : <whether the property is calculated based on some other property>
+│   │   │   └── <long id of object> : <boolean>
+│   │   ├── label        : <label to display in the PI>
+│   │   ├── options      : <values to appear in a pop-up for an enum or set property>
+│   │   ├── order        : <dunno. Presumably the spot it appears in the panel, but I have found ties...?>
+│   │   ├── read_only    : <boolean - modifiable (see also "user_visible")>
+│   │   ├── section      : <tab/panel where the property appears>
+│   │   ├── user_visible : <boolean - visible in the PI (see also "read_only")>
+│   │   ├── value
+│   │   │   └── <long id of object> : <value of the property>
+│   │   └── widget_prop  : <boolean - property belongs to a widget>
+│   └── etc.
+└── etc.
+```
+
+
+
+## Examples:
+
+Examples of these calls are present in *revInspectorTemplate.livecodescript*
+
+```
+return revIDEPropertiesOfSection(sSelectedObjects, inspectorSectionGetName())
+```
+
+
+
+## Location:
+
+/Tools/Toolset/libraries/revidelibrary.8.livecodescript
