@@ -90,7 +90,7 @@ A list of long ids of objects
   │   │   │   │   │   ├── getter        : <getter handler, if specified>
   │   │   │   │   │   ├── group         : <name of the line-group. If alone, it is the property name.>
   │   │   │   │   │   ├── group_order   : <numeric position in the group>
-  │   │   │   │   │   ├── label         : <label to be displayed
+  │   │   │   │   │   ├── label         : <label to be displayed>
   │   │   │   │   │   ├── max           : <max value>
   │   │   │   │   │   ├── min           : <min value>
   │   │   │   │   │   ├── name          : <name of the property? there is also a "property_name" key...>
@@ -153,7 +153,7 @@ A list of long ids of objects
 
 * A text-indexed array of property labels
 * Each item consists of the properties that go in that panel in the PI. In the case of a polyList, those are (Basic, Contents, Columns, Custom, Colors, Position, Text, Advanced, Geometry Manager)
-* Because it is possible for multiple items to have the same label, there might be more than one property listed for each property label
+* Because it is possible for multiple items to have the same label (names are unique, labels are not), there might be more than one property listed for each property label.
 * Because the developer can shift-select multiple objects (useful if, for example, you want to change the width or height of multiple objects), the *effective* and the *value* are both further broken down with the long id of each object.
 * In the array representation below, key-value pairs are separated with a colon `key : value`
 
