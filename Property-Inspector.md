@@ -163,7 +163,8 @@ A list of long ids of objects
 │   │   ├── delimiter    : <the delimiter used, if the property is a list of values>
 │   │   ├── editor       : <the editor to be used with the property>
 │   │   ├── effective    : <whether the property is calculated based on some other property>
-│   │   │   └── <long id of object> : <boolean>
+│   │   │   ├── <long id of object> : <boolean>
+│   │   │   └── etc.
 │   │   ├── label        : <label to display in the PI>
 │   │   ├── options      : <values to appear in a pop-up for an enum or set property>
 │   │   ├── order        : <dunno. Presumably the spot it appears in the panel, but I have found ties...?>
@@ -171,7 +172,8 @@ A list of long ids of objects
 │   │   ├── section      : <tab/panel where the property appears>
 │   │   ├── user_visible : <boolean - visible in the PI (see also "read_only")>
 │   │   ├── value
-│   │   │   └── <long id of object> : <value of the property>
+│   │   │   ├── <long id of object> : <value of the property>
+│   │   │   └── etc.
 │   │   └── widget_prop  : <boolean - property belongs to a widget>
 │   └── etc.
 └── etc.
